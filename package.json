@@ -1,0 +1,37 @@
+{
+  "name": "siki-site-2ch2",
+  "version": "1.0.0",
+  "description": "Siki site plugin for たぬき掲示板 (2ch2.net)",
+  "private": true,
+  "main": "dist/index.js",
+  "license": "MIT",
+  "siki": {
+    "type": "site",
+    "id": "2ch2",
+    "apiVersion": 1,
+    "title": "たぬき掲示板 (2ch2.net)",
+    "description": "b.2ch2.net、v.2ch2.net、o.2ch2.net の板とスレッドを閲覧し、レスを書き込む",
+    "domains": [
+      "2ch2.net"
+    ],
+    "post": {
+      "reply": true
+    },
+    "homepage": "https://b.2ch2.net/zatsudan/i/",
+    "repository": "https://github.com/romtenma/siki-site-2ch2"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node20 --outfile=dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "validate": "npm run build && siki-site validate",
+    "pack": "npm run build && siki-site pack"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.28.2",
+    "siki-site-plugin-sdk": "file:./tools/siki-site-plugin-sdk",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
