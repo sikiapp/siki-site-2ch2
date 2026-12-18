@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import test from 'node:test'
 
-import { createTestContext, readManifest, runReply, runResolveUrl, runThread, runThreadList, type MockRoute } from 'siki-site-plugin-sdk/testing'
-import type { FetchInit } from 'siki-site-plugin-sdk'
+import { createTestContext, readManifest, runReply, runResolveUrl, runThread, runThreadList, type MockRoute } from '@romtenma/siki-site-plugin-sdk/testing'
+import type { FetchInit } from '@romtenma/siki-site-plugin-sdk'
 import plugin, { listTitle, listUrl, postTime, resUrl, THREAD_LIMIT, threadUrl, USER_AGENT, writeUrl, encodeForm, answerEncoding } from '../src/index'
 
 // The pages and answers here are written in the form the 2ch2.net sites served them

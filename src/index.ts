@@ -19,8 +19,8 @@
 import type {
   BoardInfo, BoardRef, FetchResult, Post, PostContext, PostDraft, PostResult, SiteContext, SitePlugin, SiteRef,
   ThreadFetchOptions, ThreadPage, ThreadRef, ThreadRow,
-} from 'siki-site-plugin-sdk'
-import { boardInfoOf, parseSetting, plainText } from 'siki-site-plugin-sdk/bbs2ch'
+} from '@romtenma/siki-site-plugin-sdk'
+import { boardInfoOf, parseSetting, plainText } from '@romtenma/siki-site-plugin-sdk/bbs2ch'
 
 export const HOSTS = ['b.2ch2.net', 'v.2ch2.net', 'o.2ch2.net']
 const O_HOST = 'o.2ch2.net'
