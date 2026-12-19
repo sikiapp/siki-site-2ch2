@@ -1,6 +1,6 @@
 {
   "name": "siki-site-2ch2",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Siki site plugin for たぬき掲示板 (2ch2.net)",
   "private": true,
   "main": "dist/index.js",
@@ -9,6 +9,7 @@
     "type": "site",
     "id": "2ch2",
     "apiVersion": 1,
+    "apiLevel": 2,
     "title": "たぬき掲示板 (2ch2.net)",
     "description": "b.2ch2.net、v.2ch2.net、o.2ch2.net の板とスレッドを閲覧し、レスを書き込む",
     "domains": [
@@ -28,7 +29,7 @@
     "pack": "npm run build && siki-site pack"
   },
   "devDependencies": {
-    "@romtenma/siki-site-plugin-sdk": "^1.1.0",
+    "@romtenma/siki-site-plugin-sdk": "^1.2.0",
     "@types/node": "^20.19.43",
     "esbuild": "^0.28.2",
     "tsx": "^4.23.15",

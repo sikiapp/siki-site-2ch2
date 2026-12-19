@@ -17,8 +17,8 @@
 // repository.
 
 import type {
-  BoardInfo, BoardRef, FetchResult, Post, PostContext, PostDraft, PostResult, SiteContext, SitePlugin, SiteRef,
-  ThreadFetchOptions, ThreadPage, ThreadRef, ThreadRow,
+  BoardInfo, BoardMenuCategory, BoardMenuEntry, BoardRef, FetchResult, Post, PostContext, PostDraft, PostResult,
+  SiteContext, SitePlugin, SiteRef, ThreadFetchOptions, ThreadPage, ThreadRef, ThreadRow,
 } from '@romtenma/siki-site-plugin-sdk'
 import { boardInfoOf, parseSetting, plainText } from '@romtenma/siki-site-plugin-sdk/bbs2ch'
 
@@ -42,6 +42,13 @@ const boardOk = (board: string) => BOARD_RE.test(board) && !NOT_BOARDS.has(board
 const refOk = (ref: SiteRef) => HOSTS.includes(ref.host) && boardOk(ref.board) && (ref.type === 'board' || KEY_RE.test(ref.threadkey))
 
 export const boardUrl = (host: string, board: string) => `https://${host}/${siteBoard(host, board)}/`
+
+/** The three known 2ch2.net boards for BBSMenu. */
+export const KNOWN_BOARDS: readonly BoardMenuEntry[] = [
+  { title: '雑談たぬき', url: boardUrl('b.2ch2.net', 'zatsudan') },
+  { title: 'V系初代たぬき', url: boardUrl('v.2ch2.net', 'visualtanuki') },
+  { title: '旧たぬき', url: boardUrl(O_HOST, O_BOARD_KEY) },
+]
 export const threadUrl = (host: string, board: string, key: string, rest = '') =>
   `https://${host}/test/read.cgi/${siteBoard(host, board)}/${key}/${rest}`
 export const listUrl = (host: string, board: string, page: number) => page <= 1
@@ -361,6 +368,10 @@ const plugin: SitePlugin = {
     return ref.type === 'board'
       ? boardUrl(ref.host, ref.board)
       : threadUrl(ref.host, ref.board, ref.threadkey, ref.res ? String(ref.res) : '')
+  },
+
+  async getBoards(): Promise<BoardMenuCategory[]> {
+    return [{ category: 'たぬき掲示板', boards: KNOWN_BOARDS.map(b => ({ ...b })) }]
   },
 
   async getBoardInfo(ref: BoardRef, ctx: SiteContext): Promise<BoardInfo> {

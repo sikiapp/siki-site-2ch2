@@ -283,3 +283,17 @@ test('a reply posts the thread page\'s form in UTF-8, as the site\'s page does',
   assert.deepEqual((await runReply(plugin, thread, gone, { message: 'a' }, domains)).result, { status: 'error', message: 'エラー：そんなスレないです。' })
   assert.equal(gone.sends.length, 0)
 })
+
+test('getBoards returns the three known 2ch2.net boards', async () => {
+  const categories = await plugin.getBoards!(ctxOf({}))
+  assert.deepEqual(categories, [
+    {
+      category: 'たぬき掲示板',
+      boards: [
+        { title: '雑談たぬき', url: plugin.buildUrl({ type: 'board', host: B, board: 'zatsudan' }) },
+        { title: 'V系初代たぬき', url: plugin.buildUrl({ type: 'board', host: V, board: 'visualtanuki' }) },
+        { title: '旧たぬき', url: plugin.buildUrl({ type: 'board', host: O, board: 'o_visualtanuki' }) },
+      ],
+    },
+  ])
+})
